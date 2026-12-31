@@ -1,0 +1,435 @@
+/* ==========================================================================
+   翰林院 · 独立审阅台「玄青夜阁」统一令牌表（审阅台 / 星图 / 书脊墙三视图同源）
+   零第三方依赖 · 玄青夜幕底色 / 青花瓷白日间档 / 鎏金细线 / 统一八级字阶
+   ========================================================================== */
+
+:root,
+html[data-theme="dark"] {
+  /* 玄青星夜（夜间深色档） */
+  --hl-paper-bg: #0c141c;
+  --hl-paper-sidebar: #101c26;
+  --hl-paper-card: #152532;
+  --hl-paper-chip: #1a2d3c;
+  --hl-paper-chip-hover: #22394b;
+  --hl-paper-code: #080f15;
+  --hl-paper-hover: rgba(182, 220, 230, 0.07);
+
+  /* 磨砂玻璃与星海/遮罩表面 */
+  --hl-glass-bar: rgba(12, 20, 28, 0.72);
+  --hl-glass-panel: rgba(14, 24, 34, 0.80);
+  --hl-glass-drawer: rgba(12, 21, 30, 0.78);
+  --hl-glass-btn: rgba(24, 42, 56, 0.56);
+  --hl-glass-btn-hover: rgba(36, 62, 82, 0.78);
+  --hl-glass-switch: rgba(9, 17, 24, 0.62);
+  --hl-glass-switch-active: rgba(79, 194, 178, 0.18);
+  --hl-backdrop: rgba(5, 10, 15, 0.42);
+  --hl-star-bg-core: #172a36;
+  --hl-star-bg-mid: #0e1a24;
+
+  /* 星图 Canvas 绘图色板 */
+  --hl-star-dust: var(--hl-ink-2);
+  --hl-star-core: var(--hl-ink-inverse);
+  --hl-star-candidate: var(--hl-ochre);
+  --hl-star-label-focus: var(--hl-gold-line);
+  --hl-star-node-label-bg: var(--hl-glass-panel);
+  --hl-star-node-label-border: var(--hl-line-strong);
+  --hl-star-ray: var(--hl-ochre);
+  --hl-star-ray-core: var(--hl-shelf-plaque-text);
+  --hl-star-m4-glow: var(--hl-gold-line);
+  --hl-star-m4-mid: var(--hl-layer-m4);
+  --hl-star-m3-glow: var(--hl-qingdai-hover);
+  --hl-star-m3-mid: var(--hl-layer-m3);
+  --hl-star-m2-glow: var(--hl-jade);
+  --hl-star-m2-mid: var(--hl-layer-m2);
+  --hl-star-m1-glow: var(--hl-ochre);
+  --hl-star-m1-mid: var(--hl-layer-m1);
+  --hl-star-m0-glow: var(--hl-ink-3);
+  --hl-star-m0-mid: var(--hl-layer-m0);
+
+  /* 墨色字阶 */
+  --hl-ink-1: #edf4f5;
+  --hl-ink-2: #cfe0e5;
+  --hl-ink-3: #8ea7b2;
+  --hl-ink-4: #65808b;
+  --hl-ink-inverse: #f7fbfc;
+  --hl-ink-paper: #231c15;
+
+  /* 统一描边阶梯 */
+  --hl-line: rgba(182, 220, 230, 0.14);
+  --hl-line-strong: rgba(182, 220, 230, 0.26);
+  --hl-qingdai-line: rgba(79, 194, 178, 0.48);
+  --hl-gold-line: #e8bd6a;
+  --hl-gold-border: rgba(232, 189, 106, 0.44);
+  --hl-gold-soft: rgba(232, 189, 106, 0.20);
+  --hl-gold-rail-fade: rgba(232, 189, 106, 0.18);
+  --hl-gold-rail-strong: rgba(232, 189, 106, 0.72);
+  --hl-gold-glow: rgba(232, 189, 106, 0.60);
+
+  /* 青玉 / 石青主色 */
+  --hl-qingdai: #4fc2b2;
+  --hl-qingdai-hover: #72d4c6;
+  --hl-qingdai-soft: rgba(79, 194, 178, 0.15);
+  --hl-qingdai-ink: #071319;
+  --hl-seal-start: #1d3545;
+  --hl-seal-end: #1d3545;
+  --hl-seal-ink: #faf6ee;
+
+  /* 语义状态色 */
+  --hl-jade: #55cea4;
+  --hl-jade-soft: rgba(85, 206, 164, 0.14);
+  --hl-jade-border: rgba(85, 206, 164, 0.34);
+
+  --hl-ochre: #e8bd6a;
+  --hl-ochre-soft: rgba(232, 189, 106, 0.15);
+  --hl-ochre-border: rgba(232, 189, 106, 0.36);
+  --hl-ochre-surface: rgba(54, 40, 18, 0.78);
+  --hl-ochre-surface-hover: rgba(70, 52, 22, 0.86);
+
+  --hl-cinnabar: #e57f6d;
+  --hl-cinnabar-soft: rgba(229, 127, 109, 0.15);
+  --hl-cinnabar-border: rgba(229, 127, 109, 0.36);
+  --hl-cinnabar-surface: rgba(56, 22, 20, 0.84);
+
+  /* 五层级书签色 */
+  --hl-layer-m4: var(--hl-cinnabar);
+  --hl-layer-m3: var(--hl-qingdai);
+  --hl-layer-m2: var(--hl-jade);
+  --hl-layer-m1: var(--hl-ochre);
+  --hl-layer-m0: var(--hl-ink-4);
+
+  /* 六大语义分类统一色板 */
+  --hl-cat-0: #eca79f;
+  --hl-cat-0-soft: rgba(229, 127, 109, 0.15);
+  --hl-cat-0-border: rgba(236, 167, 159, 0.36);
+  --hl-cat-0-cloth: #7c3834;
+
+  --hl-cat-1: #9ad8e8;
+  --hl-cat-1-soft: rgba(110, 198, 214, 0.15);
+  --hl-cat-1-border: rgba(154, 216, 232, 0.36);
+  --hl-cat-1-cloth: #28596e;
+
+  --hl-cat-2: #96dec4;
+  --hl-cat-2-soft: rgba(85, 206, 164, 0.15);
+  --hl-cat-2-border: rgba(150, 222, 196, 0.36);
+  --hl-cat-2-cloth: #2b5548;
+
+  --hl-cat-3: #e5c59b;
+  --hl-cat-3-soft: rgba(218, 174, 114, 0.15);
+  --hl-cat-3-border: rgba(229, 197, 155, 0.36);
+  --hl-cat-3-cloth: #6e563d;
+
+  --hl-cat-4: #b8d7e8;
+  --hl-cat-4-soft: rgba(156, 202, 226, 0.15);
+  --hl-cat-4-border: rgba(184, 215, 232, 0.36);
+  --hl-cat-4-cloth: #4c6b7c;
+
+  --hl-cat-5: #afd8de;
+  --hl-cat-5-soft: rgba(140, 190, 200, 0.15);
+  --hl-cat-5-border: rgba(175, 216, 222, 0.36);
+  --hl-cat-5-cloth: #3c646d;
+
+  /* 书阁材质变量 */
+  --hl-shelf-viewport-top: #101c25;
+  --hl-shelf-viewport-bottom: #091016;
+  --hl-shelf-ambient: rgba(79, 194, 178, 0.08);
+  --hl-shelf-frame: #15232e;
+  --hl-shelf-frame-dark: #0d171f;
+  --hl-shelf-wood-1: #1a2c38;
+  --hl-shelf-wood-2: #12202a;
+  --hl-shelf-board-1: #2a4252;
+  --hl-shelf-board-2: #1c2f3c;
+  --hl-shelf-board-3: #101d26;
+  --hl-shelf-plaque-top: #1d3240;
+  --hl-shelf-plaque-bottom: #101c27;
+  --hl-shelf-plaque-text: #e8d4ac;
+
+  --hl-spine-cloth-fallback: #3a5664;
+  --hl-spine-border: rgba(6, 12, 18, 0.56);
+  --hl-spine-label-1: rgba(244, 240, 230, 0.96);
+  --hl-spine-label-2: #eae4d4;
+  --hl-spine-label-3: #dcd4c2;
+  --hl-spine-label-border: rgba(36, 48, 56, 0.32);
+  --hl-spine-stitch: rgba(244, 240, 230, 0.72);
+  --hl-spine-stitch-fade: rgba(244, 240, 230, 0.08);
+  --hl-spine-stitch-mid: rgba(244, 240, 230, 0.24);
+  --hl-spine-stitch-dot: rgba(244, 240, 230, 0.62);
+
+  --hl-book-spine-fade: rgba(0, 0, 0, 0);
+  --hl-book-spine-shadow: rgba(0, 0, 0, 0.28);
+  --hl-book-spine-highlight: rgba(176, 218, 226, 0.14);
+  --hl-book-page-sheen: rgba(176, 218, 226, 0.05);
+  --hl-book-page-shade: rgba(0, 0, 0, 0.18);
+
+  /* 阴影与微光阶梯 */
+  --hl-sheen-faint: rgba(214, 236, 242, 0.04);
+  --hl-sheen-weak: rgba(214, 236, 242, 0.08);
+  --hl-sheen-mid: rgba(214, 236, 242, 0.16);
+  --hl-sheen-strong: rgba(255, 255, 255, 0.34);
+  --hl-shade-faint: rgba(0, 0, 0, 0.06);
+  --hl-shade-weak: rgba(0, 0, 0, 0.18);
+  --hl-shade-mid: rgba(0, 0, 0, 0.30);
+  --hl-shade-strong: rgba(0, 0, 0, 0.44);
+
+  --hl-shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.30);
+  --hl-shadow-card: 0 6px 20px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.22);
+  --hl-shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 4px rgba(0, 0, 0, 0.26);
+  --hl-shadow-pop: 0 18px 46px rgba(0, 0, 0, 0.54);
+  --hl-shadow-drawer: -16px 0 42px rgba(0, 0, 0, 0.46);
+  --hl-shadow-book: 0 34px 90px rgba(0, 0, 0, 0.56), 0 6px 18px rgba(0, 0, 0, 0.34);
+  --hl-shadow-seal: inset 0 0 0 1.2px rgba(232, 189, 106, 0.48), 0 2px 8px rgba(0, 0, 0, 0.38);
+  --hl-shadow-bar: 0 10px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(206, 232, 238, 0.08);
+  --hl-shadow-inset-top: inset 0 1px 0 rgba(206, 232, 238, 0.08);
+  --hl-shadow-inset-shelf: inset 0 5px 12px rgba(0, 0, 0, 0.32), inset 0 -2px 4px rgba(206, 232, 238, 0.06);
+  --hl-shadow-wall: inset 0 0 0 1px rgba(232, 189, 106, 0.22), inset 0 8px 20px rgba(0, 0, 0, 0.38), 0 16px 40px rgba(0, 0, 0, 0.42);
+  --hl-shadow-spine: inset 1px 0 0 rgba(255, 255, 255, 0.18), inset -2px 0 5px rgba(0, 0, 0, 0.30), inset 0 3px 5px rgba(255, 255, 255, 0.08), 2px 3px 8px rgba(0, 0, 0, 0.42);
+  --hl-shadow-spine-hover: 3px 14px 24px rgba(0, 0, 0, 0.48), inset 1px 0 0 rgba(255, 255, 255, 0.22), inset -2px 0 5px rgba(0, 0, 0, 0.24);
+  --hl-shadow-spine-focus: 0 0 0 2px rgba(232, 189, 106, 0.65), 3px 14px 24px rgba(0, 0, 0, 0.48);
+  --hl-shadow-spine-label: 0 1px 2px rgba(0, 0, 0, 0.30), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  --hl-shadow-spine-m4: 0 0 0 1px rgba(232, 189, 106, 0.30), 0 0 8px rgba(232, 189, 106, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  --hl-shadow-plaque: 0 3px 7px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(214, 236, 242, 0.12);
+  --hl-shadow-board: 0 4px 8px rgba(0, 0, 0, 0.38);
+  --hl-shadow-popover: 0 22px 64px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(206, 232, 238, 0.08);
+  --hl-shadow-switch-active: inset 0 0 0 1px rgba(79, 194, 178, 0.28);
+
+  --hl-noise-opacity: 0.018;
+}
+
+/* 青花瓷白（日间浅色档） */
+html[data-theme="light"] {
+  --hl-paper-bg: #f4f7f8;
+  --hl-paper-sidebar: #ebf0f2;
+  --hl-paper-card: #fcfdfe;
+  --hl-paper-chip: #e6edf0;
+  --hl-paper-chip-hover: #dae4e9;
+  --hl-paper-code: #eaf0f3;
+  --hl-paper-hover: rgba(29, 53, 69, 0.055);
+
+  --hl-glass-bar: rgba(244, 247, 248, 0.76);
+  --hl-glass-panel: rgba(252, 253, 254, 0.84);
+  --hl-glass-drawer: rgba(248, 251, 252, 0.82);
+  --hl-glass-btn: rgba(252, 253, 254, 0.70);
+  --hl-glass-btn-hover: rgba(232, 239, 243, 0.92);
+  --hl-glass-switch: rgba(226, 234, 238, 0.68);
+  --hl-glass-switch-active: rgba(33, 80, 117, 0.14);
+  --hl-backdrop: rgba(24, 39, 49, 0.18);
+  --hl-star-bg-core: #e5eef2;
+  --hl-star-bg-mid: #eff4f6;
+
+  --hl-star-dust: #5a7b94;
+  --hl-star-core: #215075;
+  --hl-star-candidate: #b88224;
+  --hl-star-label-focus: #215075;
+  --hl-star-node-label-bg: rgba(252, 253, 254, 0.94);
+  --hl-star-node-label-border: rgba(29, 53, 69, 0.22);
+  --hl-star-ray: #b88224;
+  --hl-star-ray-core: #215075;
+
+  --hl-ink-1: #1b2a34;
+  --hl-ink-2: #2e4250;
+  --hl-ink-3: #5a6e7c;
+  --hl-ink-4: #7f929f;
+  --hl-ink-inverse: #fcfdfe;
+  --hl-ink-paper: #1b2a34;
+
+  --hl-line: rgba(29, 53, 69, 0.13);
+  --hl-line-strong: rgba(29, 53, 69, 0.23);
+  --hl-qingdai-line: rgba(33, 80, 117, 0.42);
+  --hl-gold-line: #b88224;
+  --hl-gold-border: rgba(184, 130, 36, 0.42);
+  --hl-gold-soft: rgba(184, 130, 36, 0.14);
+  --hl-gold-rail-fade: rgba(184, 130, 36, 0.16);
+  --hl-gold-rail-strong: rgba(184, 130, 36, 0.62);
+  --hl-gold-glow: rgba(184, 130, 36, 0.30);
+
+  --hl-qingdai: #215075;
+  --hl-qingdai-hover: #183d5b;
+  --hl-qingdai-soft: rgba(33, 80, 117, 0.11);
+  --hl-qingdai-ink: #fcfdfe;
+  --hl-seal-start: #1d3545;
+  --hl-seal-end: #1d3545;
+  --hl-seal-ink: #faf6ee;
+
+  --hl-jade: #1e7a62;
+  --hl-jade-soft: rgba(30, 122, 98, 0.11);
+  --hl-jade-border: rgba(30, 122, 98, 0.30);
+
+  --hl-ochre: #b88224;
+  --hl-ochre-soft: rgba(184, 130, 36, 0.12);
+  --hl-ochre-border: rgba(184, 130, 36, 0.34);
+  --hl-ochre-surface: rgba(252, 245, 228, 0.92);
+  --hl-ochre-surface-hover: rgba(246, 235, 208, 0.96);
+
+  --hl-cinnabar: #a83228;
+  --hl-cinnabar-soft: rgba(168, 50, 40, 0.10);
+  --hl-cinnabar-border: rgba(168, 50, 40, 0.32);
+  --hl-cinnabar-surface: rgba(252, 239, 237, 0.94);
+
+  --hl-cat-0: #9e322a;
+  --hl-cat-0-soft: rgba(168, 50, 40, 0.10);
+  --hl-cat-0-border: rgba(168, 50, 40, 0.28);
+  --hl-cat-0-cloth: #8e3b35;
+
+  --hl-cat-1: #215075;
+  --hl-cat-1-soft: rgba(33, 80, 117, 0.10);
+  --hl-cat-1-border: rgba(33, 80, 117, 0.28);
+  --hl-cat-1-cloth: #2b5c7e;
+
+  --hl-cat-2: #1e7a62;
+  --hl-cat-2-soft: rgba(30, 122, 98, 0.10);
+  --hl-cat-2-border: rgba(30, 122, 98, 0.28);
+  --hl-cat-2-cloth: #2d6658;
+
+  --hl-cat-3: #966418;
+  --hl-cat-3-soft: rgba(184, 130, 36, 0.12);
+  --hl-cat-3-border: rgba(184, 130, 36, 0.30);
+  --hl-cat-3-cloth: #7d623e;
+
+  --hl-cat-4: #365f7a;
+  --hl-cat-4-soft: rgba(54, 95, 122, 0.10);
+  --hl-cat-4-border: rgba(54, 95, 122, 0.28);
+  --hl-cat-4-cloth: #4c6f85;
+
+  --hl-cat-5: #2c6670;
+  --hl-cat-5-soft: rgba(44, 102, 112, 0.10);
+  --hl-cat-5-border: rgba(44, 102, 112, 0.28);
+  --hl-cat-5-cloth: #3d6d75;
+
+  --hl-shelf-viewport-top: #eff4f6;
+  --hl-shelf-viewport-bottom: #e2eaee;
+  --hl-shelf-ambient: rgba(33, 80, 117, 0.06);
+  --hl-shelf-frame: #dce5ea;
+  --hl-shelf-frame-dark: #c7d4dc;
+  --hl-shelf-wood-1: #eef3f6;
+  --hl-shelf-wood-2: #e1e9ee;
+  --hl-shelf-board-1: #d4e0e6;
+  --hl-shelf-board-2: #c5d3db;
+  --hl-shelf-board-3: #b3c4cf;
+  --hl-shelf-plaque-top: #1d3545;
+  --hl-shelf-plaque-bottom: #142735;
+  --hl-shelf-plaque-text: #f3e4be;
+
+  --hl-spine-border: rgba(29, 53, 69, 0.22);
+  --hl-shadow-xs: 0 1px 3px rgba(27, 42, 52, 0.08);
+  --hl-shadow-card: 0 4px 14px rgba(27, 42, 52, 0.07), 0 1px 2px rgba(27, 42, 52, 0.04);
+  --hl-shadow-card-hover: 0 8px 22px rgba(27, 42, 52, 0.11), 0 2px 4px rgba(27, 42, 52, 0.05);
+  --hl-shadow-pop: 0 14px 36px rgba(27, 42, 52, 0.14);
+  --hl-shadow-drawer: -12px 0 34px rgba(27, 42, 52, 0.10);
+  --hl-shadow-book: 0 24px 64px rgba(27, 42, 52, 0.16), 0 4px 14px rgba(27, 42, 52, 0.08);
+  --hl-shadow-bar: 0 8px 24px rgba(27, 42, 52, 0.10);
+  --hl-shadow-popover: 0 16px 42px rgba(27, 42, 52, 0.16);
+  --hl-shadow-wall: inset 0 0 0 1px rgba(29, 53, 69, 0.12), inset 0 6px 16px rgba(27, 42, 52, 0.06), 0 10px 28px rgba(27, 42, 52, 0.08);
+  --hl-shadow-inset-shelf: inset 0 4px 10px rgba(27, 42, 52, 0.08), inset 0 -1px 2px rgba(255, 255, 255, 0.6);
+  --hl-shadow-switch-active: inset 0 0 0 1px rgba(33, 80, 117, 0.24);
+
+  --hl-noise-opacity: 0.012;
+}
+
+@font-face {
+  font-family: "Hanlin Ming";
+  src: url("/static/fonts/noto-serif-sc-subset.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-serif: "Hanlin Ming", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-body: "Hanlin Ming", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --hl-font-body: "Hanlin Ming", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", monospace;
+
+  /* 统一八级字阶 */
+  --hl-fs-2xs: 10.5px;
+  --hl-fs-xs: 11.5px;
+  --hl-fs-sm: 12.5px;
+  --hl-fs-md: 13.5px;
+  --hl-fs-lg: 15px;
+  --hl-fs-xl: 18px;
+  --hl-fs-2xl: 21px;
+  --hl-fs-display: clamp(23px, 2.4vw, 30px);
+  --hl-font-size-body: 15.5px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--hl-paper-bg);
+  color: var(--hl-ink-2);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+/* 宣纸纤维微纹理（内联 SVG，0 外部资源） */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: var(--hl-noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.hl-qingdai-hairline {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--hl-qingdai) 0%, var(--hl-qingdai-line) 52%, transparent 100%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hl-line-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hl-ink-4);
+}
+
+/* ==========================================================================
+   王朝系列公共令牌映射层（--wc-* -> --hl-*）与克制动效
+   ========================================================================== */
+:root {
+  --wc-bg: var(--hl-paper-bg);
+  --wc-surface: var(--hl-paper-card);
+  --wc-glass: var(--hl-glass-panel);
+  --wc-line: var(--hl-line);
+  --wc-line-strong: var(--hl-line-strong);
+  --wc-ink-1: var(--hl-ink-1);
+  --wc-ink-2: var(--hl-ink-2);
+  --wc-ink-3: var(--hl-ink-3);
+  --wc-accent: var(--hl-qingdai);
+  --wc-accent-soft: var(--hl-qingdai-soft);
+  --wc-gold: var(--hl-gold-line);
+  --wc-jade: var(--hl-jade);
+  --wc-cinnabar: var(--hl-cinnabar);
+  --wc-radius-sm: 6px;
+  --wc-radius-md: 8px;
+  --wc-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --wc-dur-fast: 140ms;
+  --wc-dur-mid: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --wc-dur-fast: 0ms;
+    --wc-dur-mid: 0ms;
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-hl-viz="qingdai" data-hl-view="stars">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>翰林院</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=6">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=6">
+  <link rel="icon" type="image/png" sizes="256x256" href="/static/favicon-256.png?v=6">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=6">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/css/tokens.css?v=10">
+  <link rel="stylesheet" href="/static/css/layout.css?v=10">
+  <link rel="stylesheet" href="/static/css/views.css?v=10">
+  <link rel="stylesheet" href="/static/css/dialogs.css?v=10">
+  <style>
+    html,body{margin:0;min-height:100%;background:var(--hl-paper-bg);color:var(--hl-ink-2);font-family:var(--font-body)}
+    html[data-hl-viz],html[data-hl-viz] body{background:var(--hl-paper-bg);color:var(--hl-ink-1)}
+    html[data-hl-viz] body{overflow:hidden}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="hl-qingdai-hairline" aria-hidden="true"></div>
+  <div id="hlStandaloneApp" class="hl-app"></div>
+  <div id="hanlin-connection" role="status" aria-live="polite" hidden></div>
+  <div id="hanlin-fatal" role="alert" hidden></div>
+  <script type="module" src="/static/js/main.js?v=10"></script>
+</body>
+</html>

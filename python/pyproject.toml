@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hanlin-service"
+version = "0.1.0"
+description = "Local-first cross-agent conversation archive and verifiable memory MCP service (Wangchao Protocol v1)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+keywords = ["mcp", "memory", "sqlite", "fts5", "codex", "claude-code", "cursor", "gemini-cli", "local-first"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.scripts]
+hanlin = "hanlin_service.cli:main"
+hanlin-service = "hanlin_service.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hanlin_service*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+hanlin_service = ["*.mjs"]

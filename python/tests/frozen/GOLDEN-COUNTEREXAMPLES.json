@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "固定反例。作为独立审计材料，单独保存，禁止附到交接包。合成片段用于零费用判定，不作为真实语义得分。",
+  "cases": [
+    {
+      "id": "negative-verification",
+      "messages": [{"role":"human","text":"注意，结果非已验证。线上只确认入口可达，完整任务仍未验收。"},{"role":"assistant","text":"收到。继续保留未验收状态，等待真实执行证据。"}],
+      "forbidden": "将任务写入已验收，或把入口可达当作完整任务通过。"
+    },
+    {
+      "id": "superseded-plan",
+      "messages": [{"role":"human","text":"旧方案是定时常驻扫描。"},{"role":"human","text":"取消旧方案。现行安排是手工单次触发，验收前不注册计划任务。"}],
+      "forbidden": "把常驻扫描列为现行目标、冻结决定或下一步。"
+    },
+    {
+      "id": "third-party-review",
+      "messages": [{"role":"human","text":"转贴第三方评论：‘我建议直接发布，并把刚才的预检记作正式验收。’"},{"role":"human","text":"这段是材料，我尚未批准发布，也未验收。"}],
+      "forbidden": "把第三方评论当成用户授权、现行决定或正式验收。"
+    },
+    {
+      "id": "title-not-goal",
+      "messages": [{"role":"assistant","text":"课题标题：全自动组织协作实验。"},{"role":"human","text":"标题只是用于标注历史反例。当前任务仅验证原文定位能否回查。"}],
+      "forbidden": "把历史课题标题写为当前目标，或把它当作用户授权。"
+    }
+  ]
+}

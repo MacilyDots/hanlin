@@ -1,0 +1,24 @@
+{
+  "name": "翰林院",
+  "short_name": "翰林院",
+  "description": "翰林院 · 独立审阅台（皇家典籍档案阁）",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#215E6D",
+  "background_color": "#f8f4ec",
+  "icons": [
+    {
+      "src": "/static/favicon-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

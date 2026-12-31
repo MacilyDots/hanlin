@@ -1,0 +1,52 @@
+{
+  "sources": [
+    {
+      "provider": "chatgpt_official",
+      "source_id": "replace-with-authorized-export-id",
+      "path": "C:\\Hanlin\\authorized\\chatgpt-export.zip",
+      "sha256": null,
+      "permission_scope": "local",
+      "project_id": "replace-with-project-id",
+      "description": "EXAMPLE ONLY: replace with an explicitly authorized export and pin its exact SHA-256."
+    },
+    {
+      "provider": "chatgpt_incremental",
+      "source_id": "replace-with-authorized-incremental-id",
+      "path": "C:\\Hanlin\\authorized\\chatgpt-incremental.json",
+      "sha256": null,
+      "permission_scope": "local",
+      "project_id": "replace-with-project-id",
+      "description": "EXAMPLE ONLY: an incremental package must be separately approved and pinned."
+    },
+    {
+      "provider": "dot",
+      "source_id": "replace-with-authorized-dot-source-id",
+      "conversation_id": "replace-with-dot-conversation-id",
+      "path": "C:\\Hanlin\\authorized\\dot\\conversation.zip",
+      "sha256": null,
+      "permission_scope": "local_audit",
+      "project_id": "replace-with-project-id",
+      "description": "EXAMPLE ONLY: Dot requires an explicit conversation allow-list entry."
+    },
+    {
+      "provider": "dsh",
+      "source_id": "replace-with-authorized-dsh-source-id",
+      "conversation_id": "replace-with-dsh-conversation-id",
+      "path": "C:\\Hanlin\\authorized\\dsh\\replace-with-dsh-conversation-id\\session.v4.jsonl.zstd",
+      "sha256": null,
+      "permission_scope": "local_audit",
+      "project_id": "replace-with-project-id",
+      "description": "EXAMPLE ONLY: DSH requires a conversation allow-list entry; replace the directory and conversation id together."
+    },
+    {
+      "provider": "antigravity",
+      "source_id": "replace-with-authorized-antigravity-source-id",
+      "conversation_id": "replace-with-antigravity-conversation-id",
+      "path": "C:\\Hanlin\\authorized\\antigravity\\replace-with-antigravity-conversation-id\\.system_generated\\logs\\transcript.jsonl",
+      "sha256": null,
+      "permission_scope": "local_audit",
+      "project_id": "replace-with-project-id",
+      "description": "EXAMPLE ONLY: Antigravity requires a conversation allow-list entry; replace the directory and conversation id together."
+    }
+  ]
+}

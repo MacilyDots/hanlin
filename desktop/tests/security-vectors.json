@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "description": "Shared redaction, credential-path and revocation vectors for the Python and Node Hanlin runtimes.",
+  "redaction": [
+    {
+      "id": "private-key-block",
+      "input": "-----BEGIN RSA PRIVATE KEY-----\nMIIBdemo\n-----END RSA PRIVATE KEY-----",
+      "expectedText": "[已脱敏/private_key]",
+      "expectedHits": { "private_key": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "cookie-header",
+      "input": "Cookie: sid=abc123\nnext line",
+      "expectedText": "[已脱敏/cookie_header]\nnext line",
+      "expectedHits": { "cookie_header": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "named-credential",
+      "input": "api_key = \"abcd1234\"",
+      "expectedText": "[已脱敏/named_credential]",
+      "expectedHits": { "named_credential": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "authorization-header",
+      "input": "Authorization: Bearer abcdefghijklmnop",
+      "expectedText": "[已脱敏/authorization]",
+      "expectedHits": { "authorization": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "provider-token",
+      "input": "sk-proj-abcdefghijklmnopqrstuvwx",
+      "expectedText": "[已脱敏/provider_token]",
+      "expectedHits": { "provider_token": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "jwt-token",
+      "input": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghijklmnopqrstuv",
+      "expectedText": "[已脱敏/jwt]",
+      "expectedHits": { "jwt": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "url-credential",
+      "input": "postgres://user:pass123@db.example.com/app",
+      "expectedText": "[已脱敏/url_credential]db.example.com/app",
+      "expectedHits": { "url_credential": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "email-address",
+      "input": "contact user@example.com today",
+      "expectedText": "contact [已脱敏/email] today",
+      "expectedHits": { "email": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "url-secret-query",
+      "input": "https://example.test/path?token=abc123&x=1",
+      "expectedText": "https://example.test/path[已脱敏/url_secret]&x=1",
+      "expectedHits": { "url_secret": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "chinese-credential",
+      "input": "密码：hunter2",
+      "expectedText": "[已脱敏/named_credential]",
+      "expectedHits": { "named_credential": 1 },
+      "expectedSensitive": true
+    },
+    {
+      "id": "ordinary-technical-text",
+      "input": "普通技术说明：缓存与安全模块正常工作",
+      "expectedText": "普通技术说明：缓存与安全模块正常工作",
+      "expectedHits": {},
+      "expectedSensitive": false
+    }
+  ],
+  "credentialPaths": [
+    { "path": "/home/demo/project/.env", "blocked": true },
+    { "path": "/home/demo/project/.env.local", "blocked": true },
+    { "path": "/home/demo/project/.credentials.yaml", "blocked": true },
+    { "path": "/home/demo/project/credentials.json", "blocked": true },
+    { "path": "/home/demo/.ssh/id_rsa", "blocked": true },
+    { "path": "/home/demo/.gnupg/pubring.kbx", "blocked": true },
+    { "path": "/home/demo/.aws/credentials", "blocked": true },
+    { "path": "/home/demo/project/src/environment/config.json", "blocked": false },
+    { "path": "/home/demo/project/docs/credentials-guide.md", "blocked": false },
+    { "path": "/home/demo/project/.envrc", "blocked": false }
+  ],
+  "revocation": [
+    {
+      "id": "missing-store-first-run-allows",
+      "storeKind": "missing",
+      "revokedSessionIds": [],
+      "sessionId": "s-active",
+      "expectedAuthorized": true
+    },
+    {
+      "id": "ready-unrevoked-allows",
+      "storeKind": "ready",
+      "revokedSessionIds": ["s-revoked"],
+      "sessionId": "s-active",
+      "expectedAuthorized": true
+    },
+    {
+      "id": "ready-revoked-blocks",
+      "storeKind": "ready",
+      "revokedSessionIds": ["s-revoked"],
+      "sessionId": "s-revoked",
+      "expectedAuthorized": false
+    },
+    {
+      "id": "corrupt-ledger-fails-closed",
+      "storeKind": "corrupt",
+      "revokedSessionIds": [],
+      "sessionId": "s-active",
+      "expectedAuthorized": false
+    },
+    {
+      "id": "invalid-structure-fails-closed",
+      "storeKind": "invalid",
+      "revokedSessionIds": [],
+      "sessionId": "s-active",
+      "expectedAuthorized": false
+    },
+    {
+      "id": "unsupported-version-fails-closed",
+      "storeKind": "unsupported",
+      "revokedSessionIds": [],
+      "sessionId": "s-active",
+      "expectedAuthorized": false
+    }
+  ]
+}
